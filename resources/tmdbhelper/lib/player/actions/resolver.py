@@ -26,6 +26,10 @@ class ResolverItem:
         header = f'{header} - {self.title}' if self.episode and self.title else header
         return header
 
+    @cached_property
+    def year(self):
+        return self.meta.get_key('year')
+
 
 class ResolverPlayer:
 
